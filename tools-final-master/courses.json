@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Introduction to Programming",
+    "description": "Learn basic programming concepts using C/C++.",
+    "instructor": "Dr. Anwar",
+    "video_url": "https://www.youtube.com/embed/Z1Yd7upQsXY"
+  },
+  {
+    "id": 2,
+    "title": "Web Development",
+    "description": "HTML, CSS, JavaScript from scratch.",
+    "instructor": "Ms. Fatima",
+    "video_url": "https://www.youtube.com/embed/Q33KBiDriJY"
+  },
+  {
+    "id": 3,
+    "title": "Database Management",
+    "description": "MySQL fundamentals and advanced topics.",
+    "instructor": "Mr. Rahman",
+    "video_url": "https://www.youtube.com/embed/d7QHh3Zx0Z4"
+  }
+]

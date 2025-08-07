@@ -1,0 +1,300 @@
+/* Revised style.css for a more dynamic UI */
+
+/* Define a new, more vibrant color palette with a clear hierarchy */
+:root {
+  --primary-color: #3f51b5; /* A deep, professional blue */
+  --secondary-color: #673ab7; /* A rich purple for accents */
+  --background-color-light: #e8eaf6; /* A very light blue-grey for the main background */
+  --background-color-dark: #303f9f; /* Darker blue for contrast, e.g., in a footer */
+  --card-bg-color: #ffffff; /* Keeping cards white for content focus */
+  --text-color: #212121; /* Dark grey for readability */
+  --light-text-color: #757575; /* Lighter grey for secondary text */
+  --button-hover-color: #5c359d; /* A slightly darker purple for hover state */
+  --button-color: #673ab7; /* Purple for buttons */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: var(--background-color-light); /* Main body background */
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Updated Nav Bar for a more cohesive feel */
+nav, .dashboard-nav {
+  background-color: var(--primary-color);
+  padding: 1rem 2rem;
+  color: white;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-nav {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-back-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background-color: var(--secondary-color); /* Use a secondary color for the back button */
+  transition: background-color 0.3s ease;
+}
+
+.nav-back-link:hover {
+  background-color: var(--button-hover-color);
+}
+
+/* Hero Section with a stronger visual impact */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 80vh;
+  padding: 2rem;
+  background: var(--primary-color);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-section p {
+  font-size: 1.3rem;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.btn-group {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Global button styling */
+.btn {
+  display: inline-block;
+  padding: 15px 35px;
+  background: var(--button-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px; /* Pill-shaped buttons for a modern look */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  background-color: var(--button-hover-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Login/Upload Containers with a pop of color */
+.login-container, .upload-form-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: var(--background-color-light);
+}
+
+.login-container h2, .upload-form-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+textarea {
+  border-radius: 12px;
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2);
+}
+
+/* Dashboard Layout */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.container.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Course Card Enhancements */
+.card {
+  background: var(--card-bg-color);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+.card .watch-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 10px 20px;
+  border-radius: 50px;
+  background-color: var(--button-color);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.card .watch-btn:hover {
+  background-color: var(--button-hover-color);
+  transform: translateY(-2px);
+}
+
+/* Course Detail Page Enhancements */
+.course-detail-page {
+  max-width: 900px;
+  background-color: var(--card-bg-color);
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+.course-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.course-header h2 {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.instructor-name {
+  font-size: 1.2rem;
+  color: var(--light-text-color);
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin-bottom: 2.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.course-description {
+  background-color: var(--background-color-light); /* Use a light background for the description */
+  padding: 2rem;
+  border-radius: 12px;
+  line-height: 1.8;
+  color: var(--text-color);
+}
+
+/* Additions to style.css */
+
+.btn-logout {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+  background-color: var(--button-hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Updated nav bar styling to handle the new button */
+.container-nav {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* This will push the title to the left and the button to the right */
+}
+/* Update to your existing style.css file */
+
+.container-nav {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

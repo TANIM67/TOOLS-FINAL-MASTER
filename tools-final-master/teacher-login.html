@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Login - IIUC Courses</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="dashboard-nav">
+    <div class="container-nav">
+      <a href="index.html" class="nav-back-link">⬅ Back</a>
+      <h2>Teacher Login</h2>
+    </div>
+  </nav>
+  <div class="login-container">
+    <div class="form-group">
+      <input type="email" id="teacherEmail" placeholder="Enter Email" />
+    </div>
+    <div class="form-group">
+      <input type="password" id="teacherPass" placeholder="Enter Password" />
+    </div>
+    <button class="btn" onclick="teacherLogin()">Login</button>
+  </div>
+
+  <script>
+    function teacherLogin() {
+      const email = document.getElementById("teacherEmail").value;
+      const pass = document.getElementById("teacherPass").value;
+
+      if (email && pass) {
+        localStorage.setItem("role", "teacher");
+        localStorage.setItem("teacherEmail", email);
+        alert("Teacher login successful!");
+        window.location.href = "teacher-upload.html";
+      } else {
+        alert("Please enter email and password.");
+      }
+    }
+  </script>
+</body>
+</html>

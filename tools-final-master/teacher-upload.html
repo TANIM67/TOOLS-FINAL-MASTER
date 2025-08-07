@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Course - IIUC</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="dashboard-nav">
+    <div class="container-nav">
+      <a href="index.html" class="nav-back-link">⬅ Back</a>
+      <h2>Upload New Course</h2>
+    </div>
+  </nav>
+  <div class="container upload-form-container">
+    <div class="form-group">
+      <input type="text" id="title" placeholder="Course Title" />
+    </div>
+    <div class="form-group">
+      <input type="text" id="instructor" placeholder="Instructor Name" />
+    </div>
+    <div class="form-group">
+      <textarea id="description" placeholder="Course Description"></textarea>
+    </div>
+    <div class="form-group">
+      <input type="text" id="video_url" placeholder="Video URL (YouTube embed)" />
+    </div>
+    <button class="btn" onclick="uploadCourse()">Upload Course</button>
+  </div>
+
+  <script>
+    if (localStorage.getItem("role") !== "teacher") {
+      alert("Access Denied. Only teachers can access this page.");
+      window.location.href = "index.html";
+    }
+
+    function uploadCourse() {
+      const title = document.getElementById("title").value;
+      const instructor = document.getElementById("instructor").value;
+      const description = document.getElementById("description").value;
+      const video_url = document.getElementById("video_url").value;
+
+      if (title && instructor && description && video_url) {
+        alert("Course uploaded successfully! (Simulated)");
+        // Here you would usually send this to your backend via fetch()
+      } else {
+        alert("Please fill all fields.");
+      }
+    }
+  </script>
+</body>
+</html>

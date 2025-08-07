@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Detail</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="dashboard-nav">
+    <div class="container-nav">
+      <a href="dashboard.html" class="nav-back-link">⬅ Back to Dashboard</a>
+    </div>
+  </nav>
+  <div class="container course-detail-page" id="course-detail">
+    </div>
+
+  <script>
+    // Get course ID from query string
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    fetch("courses.json")
+      .then(res => res.json())
+      .then(data => {
+        const course = data.find(c => c.id == id);
+        if (course) {
+          document.getElementById("course-detail").innerHTML = `
+            <div class="course-header">
+              <h2>${course.title}</h2>
+              <p class="instructor-name"><strong>Instructor:</strong> ${course.instructor}</p>
+            </div>
+            <div class="video-container">
+              <iframe src="${course.video_url}" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="course-description">
+              <p>${course.description}</p>
+            </div>
+          `;
+        } else {
+          document.getElementById("course-detail").innerHTML = `<p>Course not found</p>`;
+        }
+      });
+  </script>
+</body>
+</html>
